@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: alfa-app
+    container_name: alfa
+    ports:
+      - "8080:80"
+    environment:
+      COMPOSER_CACHE_DIR: /tmp/composer
+    volumes:
+      - .:/var/www/html:cached
+      - composer_cache:/tmp/composer
+
+volumes:
+  composer_cache:
